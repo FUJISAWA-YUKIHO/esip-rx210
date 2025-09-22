@@ -1,0 +1,84 @@
+Renesas Optimizing Linker (W2.08.00 )             13-Sep-2019 16:35:04
+
+*** Options ***
+
+-noprelink
+-subcommand=LinkerSubCommand.tmp
+-input=".\generate\dbsct.obj"
+-input=".\generate\hwsetup.obj"
+-input=".\generate\intprg.obj"
+-input=".\generate\resetprg.obj"
+-input=".\generate\sbrk.obj"
+-input=".\generate\vecttbl.obj"
+-input=".\src\mtu_3phase_pwm.obj"
+-library=".\sample.lib"
+-start=SU,SI,B_1,R_1,B_2,R_2,B,R/04,BDTC/01000,PResetPRG,C_1,C_2,C,C$*,D*,W*,L,PIntPRG,P/0FFF80000,FIXEDVECT/0FFFFFF80
+-output=sample.abs
+-form=absolute
+-nomessage
+-list=sample.map
+-nooptimize
+-rom=D=R,D_1=R_1,D_2=R_2
+-nologo
+
+*** Error information ***
+
+W0561100:Cannot find "BDTC" specified in option "start"
+
+*** Mapping List ***
+
+SECTION                            START      END         SIZE   ALIGN
+SU
+                                  00000004  00000103       100   4
+SI
+                                  00000104  00000403       300   4
+B_1
+                                  00000404  00000404         0   1
+R_1
+                                  00000404  00000404         0   1
+B_2
+                                  00000404  00000404         0   1
+R_2
+                                  00000404  00000404         0   1
+B
+                                  00000404  0000080b       408   4
+R
+                                  0000080c  0000082f        24   4
+PResetPRG
+                                  fff80000  fff8002d        2e   1
+C_1
+                                  fff8002e  fff8002e         0   1
+C_2
+                                  fff8002e  fff8002e         0   1
+C
+                                  fff80030  fff80063        34   4
+C$DSEC
+                                  fff80064  fff80087        24   4
+C$BSEC
+                                  fff80088  fff8009f        18   4
+C$INIT
+                                  fff800a0  fff800a0         0   1
+C$VECT
+                                  fff800a0  fff8049f       400   4
+C$VTBL
+                                  fff804a0  fff804a0         0   1
+D
+                                  fff804a0  fff804c3        24   4
+D_1
+                                  fff804c4  fff804c4         0   1
+D_2
+                                  fff804c4  fff804c4         0   1
+W
+                                  fff804c4  fff804c4         0   1
+W_1
+                                  fff804c4  fff804c4         0   1
+W_2
+                                  fff804c4  fff804c4         0   1
+L
+                                  fff804c4  fff804c4         0   1
+PIntPRG
+                                  fff804c4  fff80617       154   1
+P
+                                  fff80618  fff80fad       996   1
+FIXEDVECT
+                                  ffffff80  ffffffff        80   4

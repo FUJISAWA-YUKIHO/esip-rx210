@@ -1,0 +1,294 @@
+* RX FAMILY ASSEMBLER V2.08.00.01 [06 Oct 2017] *  SOURCE LIST  Fri Sep 13 16:35:03 2019
+
+LOC.     OBJ.              0XMDA SOURCE STATEMENT
+
+                                 ;RX Family C/C++ Compiler (V2.08.00 [30 Nov 2017])  13-Sep-2019 16:35:03
+                                 
+                                 ;*** CPU TYPE ***
+                                 
+                                 ;-ISA=RXV1
+                                 
+                                 ;*** COMMAND PARAMETER ***
+                                 
+                                 ;-output=src=mtu_3phase_pwm.src
+                                 ;-isa=rxv1
+                                 ;-nofpu
+                                 ;-include=C:\PROGRA~2\Renesas\RX\2_8_0\include,C:\WorkSpace\rx210\sample\generate
+                                 ;-lang=c
+                                 ;-nomessage
+                                 ;-obj_path=src
+                                 ;-debug
+                                 ;-listfile=src/mtu_3phase_pwm.lst
+                                 ;-nologo
+                                 ;mtu_3phase_pwm.c
+                                 
+                                 		.glb	_main
+                                 		.glb	_init_MTU_PWM
+                                 		.glb	_start_MTU
+                                 		.glb	_init_MTU_Excep
+                                 		.glb	_Excep_MTU3_TGIA3
+                                 		.glb	_sinf
+                                 		.SECTION	P,CODE
+00000000                         _main:
+                                 		.STACK	_main=4
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",12
+00000000 39rrrr               W  		BSR _init_MTU_PWM
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",13
+00000003 39rrrr               W  		BSR _init_MTU_Excep
+00000006 FBEE0BC008              		MOV.L #0008C00BH, R14
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",15
+0000000B F8E4FF                  		MOV.B #0FFH, [R14]
+0000000E FBEE0EC008              		MOV.L #0008C00EH, R14
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",16
+00000013 F8E4FF                  		MOV.B #0FFH, [R14]
+00000016 FBEE05C008              		MOV.L #0008C005H, R14
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",18
+0000001B F8E43F                  		MOV.B #3FH, [R14]
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",20
+0000001E 39rrrr               W  		BSR _start_MTU
+00000021                         L11:	; bb
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",22
+00000021 2Err                 B  		BRA L11
+00000023                         _init_MTU_PWM:
+                                 		.STACK	_init_MTU_PWM=4
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",25
+00000023 FBEE100008              		MOV.L #00080010H, R14
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",27
+00000028 ECEF                    		MOV.L [R14], R15
+0000002A 7542F8                  		MOV.L #000000F8H, R2
+0000002D 7A9F                    		BCLR #09H, R15
+0000002F E3EF                    		MOV.L R15, [R14]
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",28
+00000031 FB1E008608              		MOV.L #00088600H, R1
+00000036 EF2E                    		MOV.L R2, R14
+00000038 501E                    		AND [R1].UB, R14
+0000003A C31E                    		MOV.B R14, [R1]
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",29
+0000003C 511201                  		AND 01H[R1].UB, R2
+0000003F 801A                    		MOV.B R2, 01H[R1]
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",30
+00000041 3D1864                  		MOV.W #0064H, 10H[R1]
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",32
+00000044 FB3E0A8608              		MOV.L #0008860AH, R3
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",31
+00000049 3D1900                  		MOV.W #0000H, 12H[R1]
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",32
+0000004C F939058813              		MOV.W #1388H, 0AH[R3]
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",33
+00000051 F9390C8813              		MOV.W #1388H, 18H[R3]
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",34
+00000056 F9190CEC13              		MOV.W #13ECH, 18H[R1]
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",35
+0000005B F91912EC13              		MOV.W #13ECH, 24H[R1]
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",36
+00000060 F9190FF401              		MOV.W #01F4H, 1EH[R1]
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",37
+00000065 F91915F401              		MOV.W #01F4H, 2AH[R1]
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",38
+0000006A 3D3664                  		MOV.W #0064H, 0CH[R3]
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",39
+0000006D B092                    		MOVU.B 02H[R1], R2
+0000006F FBEE6BC008              		MOV.L #0008C06BH, R14
+00000074 65F2                    		OR #0FH, R2
+00000076 8092                    		MOV.B R2, 02H[R1]
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",40
+00000078 F11402                  		BSET #04H, 02H[R1].B
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",41
+0000007B F11502                  		BSET #05H, 02H[R1].B
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",42
+0000007E F834FF                  		MOV.B #0FFH, [R3]
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",43
+00000081 F8E4C0                  		MOV.B #0C0H, [R14]
+00000084 FBEE6EC008              		MOV.L #0008C06EH, R14
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",44
+00000089 F8E41E                  		MOV.B #1EH, [R14]
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",45
+0000008C FBEE1FC108              		MOV.L #0008C11FH, R14
+00000091 F8E400                  		MOV.B #00H, [R14]
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",46
+00000094 F8E440                  		MOV.B #40H, [R14]
+00000097 661F                    		MOV.L #00000001H, R15
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",47
+00000099 C7EF7F                  		MOV.B R15, 7FH[R14]
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",48
+0000009C C7EF80                  		MOV.B R15, 80H[R14]
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",49
+0000009F C7EF92                  		MOV.B R15, 92H[R14]
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",50
+000000A2 C7EF93                  		MOV.B R15, 93H[R14]
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",51
+000000A5 C7EF94                  		MOV.B R15, 94H[R14]
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",52
+000000A8 C7EF95                  		MOV.B R15, 95H[R14]
+000000AB 02                      		RTS
+000000AC                         _start_MTU:
+                                 		.STACK	_start_MTU=4
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",56
+000000AC FBEE808608              		MOV.L #00088680H, R14
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",59
+000000B1 F8E4C0                  		MOV.B #0C0H, [R14]
+000000B4 02                      		RTS
+000000B5                         _init_MTU_Excep:
+                                 		.STACK	_init_MTU_Excep=4
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",62
+000000B5 FBEE088608              		MOV.L #00088608H, R14
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",65
+000000BA F0E0                    		BSET #00H, [R14].B
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",68
+000000BC FBEE107208              		MOV.L #00087210H, R14
+000000C1 F0E1                    		BSET #01H, [R14].B
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",71
+000000C3 5AEF7101                		MOVU.B 0171H[R14], R15
+000000C7 780F                    		BSET #00H, R15
+000000C9 762FF100                		AND #0F1H, R15
+000000CD CBEF7101                		MOV.B R15, 0171H[R14]
+000000D1 02                      		RTS
+000000D2                         _Excep_MTU3_TGIA3:
+                                 		.STACK	_Excep_MTU3_TGIA3=72
+                                 		.RVECTOR	129,_Excep_MTU3_TGIA3
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",76
+000000D2 6E1F                    		PUSHM R1-R15
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",81
+000000D4 FB62rrrrrrrr            		MOV.L #__$deg$1, R6
+000000DA EC61                    		MOV.L [R6], R1
+000000DC 6040                    		SUB #04H, R0
+000000DE 6211                    		ADD #01H, R1
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",82
+000000E0 77019F8C00              		CMP #8C9FH, R1
+000000E5 2Brr                    		BLE L17
+000000E7                         L16:	; if_then_bb
+000000E7 6611                    		MOV.L #00000001H, R1
+000000E9                         L17:	; if_break_bb
+000000E9 E361                    		MOV.L R1, [R6]
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",85
+000000EB 05rrrrrr             A  		BSR __COM_CONV32sf
+000000EF FB7200A08C46            		MOV.L #468CA000H, R7
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",86
+000000F5 EF72                    		MOV.L R7, R2
+000000F7 05rrrrrr             A  		BSR __COM_DIVf
+000000FB FB82D80F4940            		MOV.L #40490FD8H, R8
+00000101 EF82                    		MOV.L R8, R2
+00000103 05rrrrrr             A  		BSR __COM_MULf
+00000107 05rrrrrr             A  		BSR _sinf
+0000010B FB9200001645            		MOV.L #45160000H, R9
+00000111 EF92                    		MOV.L R9, R2
+00000113 05rrrrrr             A  		BSR __COM_MULf
+00000117 FBA200401C45            		MOV.L #451C4000H, R10
+0000011D EFA2                    		MOV.L R10, R2
+0000011F 05rrrrrr             A  		BSR __COM_ADDf
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",87
+00000123 E301                    		MOV.L R1, [R0]
+00000125 EC61                    		MOV.L [R6], R1
+00000127 7211E02E                		ADD #2EE0H, R1
+0000012B 05rrrrrr             A  		BSR __COM_CONV32sf
+0000012F FBC200A00C47            		MOV.L #470CA000H, R12
+00000135 EF1B                    		MOV.L R1, R11
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",88
+00000137 EFC2                    		MOV.L R12, R2
+00000139 05rrrrrr             A  		BSR __COM_CMPGEf
+0000013D 6101                    		CMP #00H, R1
+0000013F FBD200A00CC7            		MOV.L #0C70CA000H, R13
+00000145 20rr                    		BEQ L19
+00000147                         L18:	; if_then_bb23
+00000147 EFB1                    		MOV.L R11, R1
+00000149 EFD2                    		MOV.L R13, R2
+0000014B 05rrrrrr             A  		BSR __COM_ADDf
+0000014F EF1B                    		MOV.L R1, R11
+00000151                         L19:	; if_break_bb26
+00000151 EFB1                    		MOV.L R11, R1
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",89
+00000153 EF72                    		MOV.L R7, R2
+00000155 05rrrrrr             A  		BSR __COM_DIVf
+00000159 EF82                    		MOV.L R8, R2
+0000015B 05rrrrrr             A  		BSR __COM_MULf
+0000015F 05rrrrrr             A  		BSR _sinf
+00000163 EF92                    		MOV.L R9, R2
+00000165 05rrrrrr             A  		BSR __COM_MULf
+00000169 EFA2                    		MOV.L R10, R2
+0000016B 05rrrrrr             A  		BSR __COM_ADDf
+0000016F EF1B                    		MOV.L R1, R11
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",90
+00000171 EC61                    		MOV.L [R6], R1
+00000173 7211C05D                		ADD #5DC0H, R1
+00000177 05rrrrrr             A  		BSR __COM_CONV32sf
+0000017B EF16                    		MOV.L R1, R6
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",91
+0000017D EFC2                    		MOV.L R12, R2
+0000017F 05rrrrrr             A  		BSR __COM_CMPGEf
+00000183 6101                    		CMP #00H, R1
+00000185 20rr                    		BEQ L21
+00000187                         L20:	; if_then_bb40
+00000187 EF61                    		MOV.L R6, R1
+00000189 EFD2                    		MOV.L R13, R2
+0000018B 05rrrrrr             A  		BSR __COM_ADDf
+0000018F EF16                    		MOV.L R1, R6
+00000191                         L21:	; if_break_bb43
+00000191 EF61                    		MOV.L R6, R1
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",92
+00000193 EF72                    		MOV.L R7, R2
+00000195 05rrrrrr             A  		BSR __COM_DIVf
+00000199 EF82                    		MOV.L R8, R2
+0000019B 05rrrrrr             A  		BSR __COM_MULf
+0000019F 05rrrrrr             A  		BSR _sinf
+000001A3 EF92                    		MOV.L R9, R2
+000001A5 05rrrrrr             A  		BSR __COM_MULf
+000001A9 EFA2                    		MOV.L R10, R2
+000001AB 05rrrrrr             A  		BSR __COM_ADDf
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",95
+000001AF 05rrrrrr             A  		BSR __COM_CONVf32u
+000001B3 EF16                    		MOV.L R1, R6
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",93
+000001B5 EC01                    		MOV.L [R0], R1
+000001B7 05rrrrrr             A  		BSR __COM_CONVf32u
+000001BB EF17                    		MOV.L R1, R7
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",94
+000001BD EFB1                    		MOV.L R11, R1
+000001BF 05rrrrrr             A  		BSR __COM_CONVf32u
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",93
+000001C3 FB2E268608              		MOV.L #00088626H, R2
+000001C8 D327                    		MOV.W R7, [R2]
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",94
+000001CA 9029                    		MOV.W R1, 02H[R2]
+                                 		.LINE  "C:\WorkSpace\rx210\sample\src\mtu_3phase_pwm.c",95
+000001CC 90A6                    		MOV.W R6, 04H[R2]
+000001CE 6240                    		ADD #04H, R0
+000001D0 6F1F                    		POPM R1-R15
+000001D2 7F95                    		RTE
+                                 		.SECTION	B,DATA,ALIGN=4
+00000000                         __$deg$1:
+00000000(00000004H)              		.blkl	1
+                                 		.glb	__COM_ADDf
+                                 		.glb	__COM_CMPGEf
+                                 		.glb	__COM_CONV32sf
+                                 		.glb	__COM_CONVf32u
+                                 		.glb	__COM_DIVf
+                                 		.glb	__COM_MULf
+                                 		.END
+
+Information List
+
+TOTAL ERROR(S)    00000
+TOTAL WARNING(S)  00000
+TOTAL LINE(S)     00262   LINES
+
+Section List
+
+Attr         Size               Name
+CODE     0000000468(000001D4H)  P
+DATA     0000000004(00000004H)  B
+
+Cpu Type
+
+-ISA=RXV1 -NOFPU
+
+Command Parameter
+
+-subcommand=C:\Users\a0102067\AppData\Local\Temp\$ccrx63843F3\$ccrx\mtu_3phase_pwm.src.cmd
+    -nologo
+    -isa=rxv1
+    -nofpu
+    -fint_register=0
+    -debug
+    -endian=little
+-listfile=C:\WorkSpace\rx210\sample\HardwareDebug\src\mtu_3phase_pwm.lst
+-output=C:\WorkSpace\rx210\sample\HardwareDebug\src\mtu_3phase_pwm.obj

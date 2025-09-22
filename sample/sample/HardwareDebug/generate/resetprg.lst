@@ -1,0 +1,87 @@
+* RX FAMILY ASSEMBLER V2.08.00.01 [06 Oct 2017] *  SOURCE LIST  Fri Sep 13 16:31:05 2019
+
+LOC.     OBJ.              0XMDA SOURCE STATEMENT
+
+                                 ;RX Family C/C++ Compiler (V2.08.00 [30 Nov 2017])  13-Sep-2019 16:31:04
+                                 
+                                 ;*** CPU TYPE ***
+                                 
+                                 ;-ISA=RXV1
+                                 
+                                 ;*** COMMAND PARAMETER ***
+                                 
+                                 ;-output=src=resetprg.src
+                                 ;-isa=rxv1
+                                 ;-nofpu
+                                 ;-include=C:\PROGRA~2\Renesas\RX\2_8_0\include,C:\WorkSpace\rx210\sample\generate
+                                 ;-lang=c
+                                 ;-nomessage
+                                 ;-obj_path=generate
+                                 ;-debug
+                                 ;-listfile=generate/resetprg.lst
+                                 ;-nologo
+                                 ;resetprg.c
+                                 
+                                 		.glb	_PowerON_Reset_PC
+                                 		.glb	__INITSCT
+                                 		.glb	_HardwareSetup
+                                 		.glb	_main
+                                 		.SECTION	PResetPRG,CODE
+00000000                         _PowerON_Reset_PC:
+                                 		.STACK	_PowerON_Reset_PC=4
+                                 		.LINE  "C:\WorkSpace\rx210\sample\generate\resetprg.c",89
+00000000 FD7302rrrrrrrr          		MVTC #(TOPOF SU + SIZEOF SU), USP
+00000007 FD730Arrrrrrrr          		MVTC #(TOPOF SI + SIZEOF SI), ISP
+                                 		.LINE  "C:\WorkSpace\rx210\sample\generate\resetprg.c",94
+0000000E FBE2rrrrrrrr            		MOV.L #TOPOF C$VECT, R14
+00000014 FD68EC                  		MVTC R14, INTB
+                                 		.LINE  "C:\WorkSpace\rx210\sample\generate\resetprg.c",110
+00000017 05rrrrrr             A  		BSR __INITSCT
+                                 		.LINE  "C:\WorkSpace\rx210\sample\generate\resetprg.c",118
+0000001B 05rrrrrr             A  		BSR _HardwareSetup
+                                 		.LINE  "C:\WorkSpace\rx210\sample\generate\resetprg.c",119
+0000001F 03                      		NOP
+00000020 FBEE000001              		MOV.L #00010000H, R14
+                                 		.LINE  "C:\WorkSpace\rx210\sample\generate\resetprg.c",123
+00000025 FD68E0                  		MVTC R14, PSW
+                                 		.LINE  "C:\WorkSpace\rx210\sample\generate\resetprg.c",126
+00000028 05rrrrrr             A  		BSR _main
+                                 		.LINE  "C:\WorkSpace\rx210\sample\generate\resetprg.c",132
+0000002C 00                      		BRK
+0000002D 02                      		RTS
+                                 		.SECTION	SI,DATA,ALIGN=4
+00000000(00000300H)              		.blkb	768
+                                 		.SECTION	SU,DATA,ALIGN=4
+00000000(00000100H)              		.blkb	256
+                                 		.SECTION	C$VECT,DATA
+                                 		.END
+
+Information List
+
+TOTAL ERROR(S)    00000
+TOTAL WARNING(S)  00000
+TOTAL LINE(S)     00053   LINES
+
+Section List
+
+Attr         Size               Name
+CODE     0000000046(0000002EH)  PResetPRG
+DATA     0000000256(00000100H)  SU
+DATA     0000000768(00000300H)  SI
+DATA     0000000000(00000000H)  C$VECT
+
+Cpu Type
+
+-ISA=RXV1 -NOFPU
+
+Command Parameter
+
+-subcommand=C:\Users\a0102067\AppData\Local\Temp\$ccrx4A89A94\$ccrx\resetprg.src.cmd
+    -nologo
+    -isa=rxv1
+    -nofpu
+    -fint_register=0
+    -debug
+    -endian=little
+-listfile=C:\WorkSpace\rx210\sample\HardwareDebug\generate\resetprg.lst
+-output=C:\WorkSpace\rx210\sample\HardwareDebug\generate\resetprg.obj

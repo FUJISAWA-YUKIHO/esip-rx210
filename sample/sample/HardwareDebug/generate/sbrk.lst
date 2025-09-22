@@ -1,0 +1,82 @@
+* RX FAMILY ASSEMBLER V2.08.00.01 [06 Oct 2017] *  SOURCE LIST  Fri Sep 13 16:31:05 2019
+
+LOC.     OBJ.              0XMDA SOURCE STATEMENT
+
+                                 ;RX Family C/C++ Compiler (V2.08.00 [30 Nov 2017])  13-Sep-2019 16:31:04
+                                 
+                                 ;*** CPU TYPE ***
+                                 
+                                 ;-ISA=RXV1
+                                 
+                                 ;*** COMMAND PARAMETER ***
+                                 
+                                 ;-output=src=sbrk.src
+                                 ;-isa=rxv1
+                                 ;-nofpu
+                                 ;-include=C:\PROGRA~2\Renesas\RX\2_8_0\include,C:\WorkSpace\rx210\sample\generate
+                                 ;-lang=c
+                                 ;-nomessage
+                                 ;-obj_path=generate
+                                 ;-debug
+                                 ;-listfile=generate/sbrk.lst
+                                 ;-nologo
+                                 ;sbrk.c
+                                 
+                                 		.glb	_sbrk
+                                 		.SECTION	P,CODE
+00000000                         _sbrk:
+                                 		.STACK	_sbrk=4
+                                 		.LINE  "C:\WorkSpace\rx210\sample\generate\sbrk.c",59
+00000000 FBE2rrrrrrrr            		MOV.L #__$brk, R14
+                                 		.LINE  "C:\WorkSpace\rx210\sample\generate\sbrk.c",63
+00000006 ECEF                    		MOV.L [R14], R15
+00000008 FB52rrrrrrrr            		MOV.L #__$heap_area, R5
+0000000E 4BF1                    		ADD R15, R1
+00000010 72550004                		ADD #0400H, R5
+00000014 4751                    		CMP R5, R1
+00000016 25rr                    		BLEU L12
+00000018                         L11:	; if_break_bb
+00000018 FB16FF                  		MOV.L #0FFFFFFFFH, R1
+                                 		.LINE  "C:\WorkSpace\rx210\sample\generate\sbrk.c",71
+0000001B 02                      		RTS
+0000001C                         L12:	; if_else_bb
+                                 		.LINE  "C:\WorkSpace\rx210\sample\generate\sbrk.c",68
+0000001C E3E1                    		MOV.L R1, [R14]
+0000001E EFF1                    		MOV.L R15, R1
+00000020 02                      		RTS
+                                 		.SECTION	D,ROMDATA,ALIGN=4
+00000000                         __$brk:
+00000000 rrrrrrrr                		.lword	__$heap_area
+                                 		.SECTION	B,DATA,ALIGN=4
+00000000                         __$heap_area:
+00000000(00000400H)              		.blkl	256
+                                 		.END
+
+Information List
+
+TOTAL ERROR(S)    00000
+TOTAL WARNING(S)  00000
+TOTAL LINE(S)     00049   LINES
+
+Section List
+
+Attr         Size               Name
+CODE     0000000033(00000021H)  P
+ROMDATA  0000000004(00000004H)  D
+DATA     0000001024(00000400H)  B
+
+Cpu Type
+
+-ISA=RXV1 -NOFPU
+
+Command Parameter
+
+-subcommand=C:\Users\a0102067\AppData\Local\Temp\$ccrx237B26A\$ccrx\sbrk.src.cmd
+    -nologo
+    -isa=rxv1
+    -nofpu
+    -fint_register=0
+    -debug
+    -endian=little
+-listfile=C:\WorkSpace\rx210\sample\HardwareDebug\generate\sbrk.lst
+-output=C:\WorkSpace\rx210\sample\HardwareDebug\generate\sbrk.obj

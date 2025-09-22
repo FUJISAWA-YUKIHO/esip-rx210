@@ -1,0 +1,91 @@
+* RX FAMILY ASSEMBLER V2.08.00.01 [06 Oct 2017] *  SOURCE LIST  Fri Sep 13 16:31:03 2019
+
+LOC.     OBJ.              0XMDA SOURCE STATEMENT
+
+                                 ;RX Family C/C++ Compiler (V2.08.00 [30 Nov 2017])  13-Sep-2019 16:31:03
+                                 
+                                 ;*** CPU TYPE ***
+                                 
+                                 ;-ISA=RXV1
+                                 
+                                 ;*** COMMAND PARAMETER ***
+                                 
+                                 ;-output=src=hwsetup.src
+                                 ;-isa=rxv1
+                                 ;-nofpu
+                                 ;-include=C:\PROGRA~2\Renesas\RX\2_8_0\include,C:\WorkSpace\rx210\sample\generate
+                                 ;-lang=c
+                                 ;-nomessage
+                                 ;-obj_path=generate
+                                 ;-debug
+                                 ;-listfile=generate/hwsetup.lst
+                                 ;-nologo
+                                 ;hwsetup.c
+                                 
+                                 		.glb	_HardwareSetup
+                                 		.SECTION	P,CODE
+00000000                         _HardwareSetup:
+                                 		.STACK	_HardwareSetup=4
+                                 		.LINE  "C:\WorkSpace\rx210\sample\generate\hwsetup.c",65
+00000000 FB1E200008              		MOV.L #00080020H, R1
+00000005 FA19EF0107A5            		MOV.W #0A507H, 03DEH[R1]
+                                 		.LINE  "C:\WorkSpace\rx210\sample\generate\hwsetup.c",66
+0000000B F9148903                		MOV.B #03H, 89H[R1]
+                                 		.LINE  "C:\WorkSpace\rx210\sample\generate\hwsetup.c",67
+0000000F 3C9703                  		MOV.B #03H, 17H[R1]
+                                 		.LINE  "C:\WorkSpace\rx210\sample\generate\hwsetup.c",68
+00000012 3C9600                  		MOV.B #00H, 16H[R1]
+00000015 66BE                    		MOV.L #0000000BH, R14
+00000017                         L11:	; bb
+00000017 601E                    		SUB #01H, R14
+00000019 21rr                    		BNE L11
+0000001B                         L12:	; bb7
+                                 		.LINE  "C:\WorkSpace\rx210\sample\generate\hwsetup.c",71
+0000001B F9148000                		MOV.B #00H, 80H[R1]
+0000001F                         L13:	; bb8
+                                 		.LINE  "C:\WorkSpace\rx210\sample\generate\hwsetup.c",72
+0000001F F51480                  		BTST #04H, 80H[R1].B
+00000022 21rr                    		BNE L13
+00000024                         L14:	; bb16
+                                 		.LINE  "C:\WorkSpace\rx210\sample\generate\hwsetup.c",74
+00000024 F81201118110            		MOV.L #10811101H, [R1]
+0000002A                         L15:	; bb17
+                                 		.LINE  "C:\WorkSpace\rx210\sample\generate\hwsetup.c",75
+0000002A EC1E                    		MOV.L [R1], R14
+0000002C 740E01118110            		CMP #10811101H, R14
+00000032 21rr                    		BNE L15
+00000034                         L16:	; bb22
+00000034 FBEE000208              		MOV.L #00080200H, R14
+                                 		.LINE  "C:\WorkSpace\rx210\sample\generate\hwsetup.c",77
+00000039 F8E400                  		MOV.B #00H, [R14]
+                                 		.LINE  "C:\WorkSpace\rx210\sample\generate\hwsetup.c",78
+0000003C F919030001              		MOV.W #0100H, 06H[R1]
+00000041 02                      		RTS
+                                 		.END
+
+Information List
+
+TOTAL ERROR(S)    00000
+TOTAL WARNING(S)  00000
+TOTAL LINE(S)     00060   LINES
+
+Section List
+
+Attr         Size               Name
+CODE     0000000066(00000042H)  P
+
+Cpu Type
+
+-ISA=RXV1 -NOFPU
+
+Command Parameter
+
+-subcommand=C:\Users\a0102067\AppData\Local\Temp\$ccrx4710E66\$ccrx\hwsetup.src.cmd
+    -nologo
+    -isa=rxv1
+    -nofpu
+    -fint_register=0
+    -debug
+    -endian=little
+-listfile=C:\WorkSpace\rx210\sample\HardwareDebug\generate\hwsetup.lst
+-output=C:\WorkSpace\rx210\sample\HardwareDebug\generate\hwsetup.obj
